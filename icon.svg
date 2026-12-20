@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DocShield icon">
+  <!-- Maskable-safe: motif kept inside the central safe zone. -->
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <path d="M256 74 L392 122 V248 C392 340 336 404 256 438 C176 404 120 340 120 248 V122 Z"
+        fill="#2563eb"/>
+  <path d="M256 74 L392 122 V248 C392 340 336 404 256 438 C176 404 120 340 120 248 V122 Z"
+        fill="none" stroke="#93c5fd" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Document -->
+  <rect x="196" y="158" width="120" height="156" rx="12" fill="#ffffff"/>
+  <rect x="216" y="184" width="80" height="13" rx="6.5" fill="#cbd5e1"/>
+  <!-- Redaction bars -->
+  <rect x="212" y="216" width="88" height="22" rx="4" fill="#0f172a"/>
+  <rect x="216" y="254" width="56" height="13" rx="6.5" fill="#cbd5e1"/>
+  <rect x="212" y="280" width="72" height="20" rx="4" fill="#0f172a"/>
+</svg>

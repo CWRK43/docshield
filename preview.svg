@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img"
+     aria-label="DocShield preview: a phone showing a document with black redaction boxes and a 200 KB size cap">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1040" cy="90" r="190" fill="#2563eb" opacity=".18"/>
+  <circle cx="90" cy="610" r="150" fill="#2563eb" opacity=".14"/>
+
+  <!-- Headline -->
+  <text x="80" y="170" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+        font-size="72" font-weight="800" fill="#ffffff" letter-spacing="-1.5">DocShield</text>
+  <text x="82" y="228" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+        font-size="30" fill="#b9c6de">Redact. Strip metadata.</text>
+  <text x="82" y="268" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+        font-size="30" fill="#b9c6de">Fit under a size cap.</text>
+  <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="23" fill="#e2e8f0">
+    <text x="82" y="348">✓  Solid-black boxes baked into pixels</text>
+    <text x="82" y="392">✓  EXIF &amp; GPS stripped by re-encoding</text>
+    <text x="82" y="436">✓  Exact cap: 50 KB – 500 KB or your own</text>
+    <text x="82" y="480">✓  100% on-device · works offline</text>
+  </g>
+  <rect x="82" y="522" width="248" height="52" rx="26" fill="#2563eb"/>
+  <text x="206" y="556" text-anchor="middle"
+        font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+        font-size="22" font-weight="700" fill="#ffffff">Installable PWA</text>
+
+  <!-- Phone frame -->
+  <g>
+    <rect x="700" y="52" width="330" height="580" rx="44" fill="#020617"/>
+    <rect x="714" y="66" width="302" height="552" rx="34" fill="#eef2f8"/>
+    <rect x="714" y="66" width="302" height="76" rx="34" fill="#0f172a"/>
+    <rect x="714" y="112" width="302" height="30" fill="#0f172a"/>
+    <rect x="828" y="78" width="74" height="16" rx="8" fill="#1e293b"/>
+    <path d="M752 100 l20-7 v16 c0 13-8 21-20 26 c-12-5-20-13-20-26 v-16 Z" fill="#2563eb"/>
+    <rect x="745" y="113" width="15" height="6" rx="2" fill="#0f172a"/>
+    <text x="784" y="126" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+          font-size="25" font-weight="800" fill="#ffffff">DocShield</text>
+
+    <!-- Document card with redactions -->
+    <rect x="736" y="162" width="258" height="252" rx="16" fill="#ffffff"/>
+    <rect x="760" y="186" width="120" height="16" rx="8" fill="#94a3b8"/>
+    <rect x="760" y="222" width="210" height="12" rx="6" fill="#cbd5e1"/>
+    <rect x="756" y="246" width="168" height="30" rx="4" fill="#000000"/>
+    <rect x="760" y="290" width="196" height="12" rx="6" fill="#cbd5e1"/>
+    <rect x="760" y="314" width="150" height="12" rx="6" fill="#cbd5e1"/>
+    <rect x="756" y="338" width="118" height="30" rx="4" fill="#000000"/>
+    <rect x="756" y="380" width="70" height="22" rx="11" fill="#eef2f8"/>
+    <text x="791" y="396" text-anchor="middle"
+          font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+          font-size="14" font-weight="700" fill="#334155">2 boxes</text>
+
+    <!-- Size cap control -->
+    <text x="736" y="452" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+          font-size="18" font-weight="700" fill="#0f172a">Target maximum size</text>
+    <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+       font-size="16" font-weight="700" text-anchor="middle">
+      <rect x="736" y="466" width="56" height="38" rx="19" fill="#ffffff" stroke="#d8e0ee"/>
+      <text x="764" y="491" fill="#334155">50K</text>
+      <rect x="800" y="466" width="64" height="38" rx="19" fill="#ffffff" stroke="#d8e0ee"/>
+      <text x="832" y="491" fill="#334155">100K</text>
+      <rect x="872" y="466" width="64" height="38" rx="19" fill="#0f172a"/>
+      <text x="904" y="491" fill="#ffffff">200K</text>
+      <rect x="944" y="466" width="56" height="38" rx="19" fill="#ffffff" stroke="#d8e0ee"/>
+      <text x="972" y="491" fill="#334155">500K</text>
+    </g>
+    <rect x="736" y="524" width="258" height="54" rx="27" fill="#15803d"/>
+    <text x="865" y="558" text-anchor="middle"
+          font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+          font-size="20" font-weight="800" fill="#ffffff">Download · 187 KB ✓</text>
+    <text x="865" y="604" text-anchor="middle"
+          font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+          font-size="15" fill="#64748b">No uploads. Metadata stripped.</text>
+  </g>
+</svg>
