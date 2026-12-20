@@ -15,7 +15,20 @@ body{
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
 .topbar{
   max-width:880px;margin:0 auto;padding:1.1rem 1rem .9rem;color:#fff;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.topbar-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lang-switch{display:inline-flex;border:1px solid #43557a;border-radius:999px;overflow:hidden}
+.lang-btn{
+  appearance:none;border:0;background:transparent;color:#dbe6f7;font:inherit;font-weight:700;
+  padding:.5rem .95rem;min-height:44px;cursor:pointer;
+}
+.lang-btn.is-active{background:#fff;color:var(--ink)}
+.lang-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--focus)}
+/* Persian: system fonts with good Arabic-script coverage + roomier leading. */
+html[lang="fa"] body{
+  font-family:Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,"Noto Naskh Arabic",Arial,sans-serif;
+  line-height:1.85;
 }
 .brand{display:flex;align-items:center;gap:.8rem}
 .brand img{border-radius:10px}
@@ -51,7 +64,10 @@ body{
 .wrap{flex-wrap:wrap}
 .pill{background:#eef2f8;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-weight:600;font-size:.9rem}
 .stage-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#111827;line-height:0}
-#stage{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
+/* Canvas bitmap/coordinate space is physical and must never mirror in RTL. */
+#stage{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;direction:ltr}
+#origName{unicode-bidi:plaintext}
+#customKb{direction:ltr;text-align:start}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:1.6rem 1rem;text-align:center;color:var(--muted)}
 .facts{display:grid;gap:.45rem;margin:1rem 0 0}
 .facts div{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:.45rem}

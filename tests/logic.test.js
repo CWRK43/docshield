@@ -4,6 +4,7 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const {
+  STRINGS, resolveLanguage, formatNumber, translate, formatDims,
   formatBytes, capBytesForKb, sanitizeSettings, normalizeRect, fitDimensions,
   fitWithinPixels, exportRect, extensionFor, fitToCap,
 } = require("../app.js");
@@ -194,6 +195,177 @@ function check(name, fn) {
     assert.ok(html.includes("<noscript>"), "noscript message");
     assert.ok(read("styles.css").includes("--focus:#b45309"),
       "focus outline meets 3:1 on white");
+  });
+
+  /* ---------- Bilingual (en/fa) coverage ---------- */
+
+  await check("i18n: en and fa define exactly the same non-empty keys", () => {
+    const enKeys = Object.keys(STRINGS.en).sort();
+    const faKeys = Object.keys(STRINGS.fa).sort();
+    assert.deepStrictEqual(faKeys, enKeys, "key sets differ between en and fa");
+    assert.ok(enKeys.length >= 60, "dictionary suspiciously small: " + enKeys.length);
+    for (const lang of ["en", "fa"]) {
+      for (const key of enKeys) {
+        assert.strictEqual(typeof STRINGS[lang][key], "string", lang + "." + key);
+        assert.ok(STRINGS[lang][key].trim().length > 0, "empty " + lang + "." + key);
+      }
+    }
+  });
+
+  await check("i18n: placeholder params match between en and fa for every key", () => {
+    const paramsOf = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    for (const key of Object.keys(STRINGS.en)) {
+      assert.deepStrictEqual(paramsOf(STRINGS.fa[key]), paramsOf(STRINGS.en[key]),
+        "params differ for " + key);
+    }
+  });
+
+  await check("i18n: Persian strings have no leftover English or Latin digits", () => {
+    // Only DocShield, JPEG/WebP/PNG and KB may stay Latin in fa mode.
+    for (const [key, value] of Object.entries(STRINGS.fa)) {
+      const stripped = value
+        .replace(/\{\w+\}/g, "")
+        .replace(/DocShield|JPEG|WebP|PNG|KB/g, "");
+      assert.ok(!/[A-Za-z]/.test(stripped),
+        "Latin text left in fa." + key + ": " + value);
+      assert.ok(!/[0-9]/.test(stripped),
+        "Latin digit left in fa." + key + ": " + value);
+    }
+  });
+
+  await check("i18n: every data-i18n key in index.html exists in both languages", () => {
+    const html = read("index.html");
+    const used = [...html.matchAll(/data-i18n(?:-aria|-placeholder)?="([A-Za-z0-9]+)"/g)]
+      .map((m) => m[1]);
+    assert.ok(used.length >= 40, "too few translated nodes: " + used.length);
+    for (const key of used) {
+      assert.ok(key in STRINGS.en, "index.html uses missing en key " + key);
+      assert.ok(key in STRINGS.fa, "index.html uses missing fa key " + key);
+    }
+    // Language switcher is present and labelled in both scripts.
+    assert.ok(html.includes('data-lang="en"') && html.includes('data-lang="fa"'),
+      "language switcher buttons present");
+    assert.ok(html.includes(">EN<") && html.includes(">فارسی<"),
+      "language switcher labels EN/فارسی");
+  });
+
+  await check("i18n: every dynamic key referenced in app.js exists; no orphan strings", () => {
+    const app = read("app.js");
+    const html = read("index.html");
+    // Literal first arguments of t()/setStatus()/i18nError() must resolve.
+    const direct = [...app.matchAll(/\b(?:t|setStatus|i18nError)\("([A-Za-z]+)"/g)]
+      .map((m) => m[1]);
+    assert.ok(direct.length >= 20, "dynamic string call sites found: " + direct.length);
+    for (const key of direct) {
+      assert.ok(key in STRINGS.en && key in STRINGS.fa, "missing dynamic key " + key);
+    }
+    // Any other camelCase string literal must be a known key, an element id,
+    // or an allowlisted platform name — catches typo'd ternary keys like
+    // cond ? "boxCountOne" : "boxCountOthre".
+    const ids = new Set([...html.matchAll(/ id="([A-Za-z]+)"/g)].map((m) => m[1]));
+    const allow = new Set([...ids, "serviceWorker"]);
+    const camelLiterals = [...app.matchAll(/"([a-z]+(?:[A-Z][a-z]+)+)"/g)].map((m) => m[1]);
+    for (const literal of camelLiterals) {
+      assert.ok(literal in STRINGS.en || allow.has(literal),
+        "unresolved camelCase literal in app.js: " + literal);
+    }
+    // Reverse coverage: no translation key is dead weight.
+    const referenced = new Set([
+      ...[...html.matchAll(/data-i18n(?:-aria|-placeholder)?="([A-Za-z0-9]+)"/g)].map((m) => m[1]),
+      ...camelLiterals,
+      ...direct,
+      // Keys reached through data-driven lookups rather than literals:
+      "docTitle", "metaDescription", "installedHint",
+      "unitByte", "unitKb", "unitMb", "unitGb", "pxUnit",
+    ]);
+    for (const key of Object.keys(STRINGS.en)) {
+      assert.ok(referenced.has(key), "orphan translation key: " + key);
+    }
+  });
+
+  await check("i18n: resolveLanguage — stored choice wins, fa browser -> fa, else en", () => {
+    assert.strictEqual(resolveLanguage("fa", "en-US"), "fa");
+    assert.strictEqual(resolveLanguage("en", "fa-IR"), "en");
+    assert.strictEqual(resolveLanguage(null, "fa-IR"), "fa");
+    assert.strictEqual(resolveLanguage(null, "fa"), "fa");
+    assert.strictEqual(resolveLanguage(undefined, "FA-ir"), "fa");
+    assert.strictEqual(resolveLanguage(null, "en-US"), "en");
+    assert.strictEqual(resolveLanguage(null, "de-DE"), "en");
+    assert.strictEqual(resolveLanguage("junk", "fa-IR"), "fa");
+    assert.strictEqual(resolveLanguage("junk", null), "en");
+    assert.strictEqual(resolveLanguage(null, ""), "en");
+    assert.strictEqual(resolveLanguage(null, "fan"), "en"); // not a fa prefix tag
+  });
+
+  await check("i18n: Persian numbers, sizes and dimensions; English unchanged", () => {
+    assert.strictEqual(formatNumber(200000, "fa"), "۲۰۰٬۰۰۰");
+    assert.strictEqual(formatNumber(200000, "en"), "200,000");
+    assert.strictEqual(formatBytes(512, "fa"), "۵۱۲ بایت");
+    assert.strictEqual(formatBytes(2000, "fa"), "۲٫۰ KB");
+    assert.strictEqual(formatBytes(200000, "fa"), "۲۰۰ KB");
+    assert.strictEqual(formatBytes(3500000, "fa"), "۳٫۵ مگابایت");
+    assert.strictEqual(formatBytes(200000, "en"), "200 KB");
+    assert.strictEqual(formatBytes(512), "512 B"); // default stays English
+    assert.strictEqual(formatDims(4000, 3000, "fa", true), "۴٬۰۰۰ × ۳٬۰۰۰ پیکسل");
+    assert.strictEqual(formatDims(4000, 3000, "en", true), "4,000 × 3,000 px");
+    assert.strictEqual(formatDims(4000, 3000, "en"), "4,000 × 3,000");
+  });
+
+  await check("i18n: translate interpolates with localized digits and falls back", () => {
+    assert.strictEqual(translate("fa", "boxAdded", { count: 3 }),
+      "کادر ۳ اضافه شد. در پروندهٔ دانلودی کاملاً سیاه خواهد بود.");
+    assert.strictEqual(translate("en", "boxCountOther", { count: 0 }), "0 boxes");
+    assert.strictEqual(translate("fa", "qualityValue", { quality: 85 }), "۸۵٪");
+    assert.ok(translate("fa", "capMetText", { kb: 200, bytes: 200000 })
+      .includes("۲۰۰٬۰۰۰"));
+    assert.strictEqual(translate("xx", "boxCancelled"), "Box cancelled.");
+    assert.strictEqual(translate("fa", "noSuchKey"), "noSuchKey");
+  });
+
+  await check("i18n: language stored under its own key; settings key untouched", () => {
+    const app = read("app.js");
+    assert.ok(app.includes('localStorage.setItem("docshield-language"'),
+      "explicit choice persisted under dedicated key");
+    assert.ok(app.includes('localStorage.getItem("docshield-language")'),
+      "stored choice read back");
+    assert.ok(app.includes('"docshield-settings"'),
+      "pre-existing settings key still used for size/format");
+    // applyLanguage must not write the settings key or invalidate results.
+    const body = app.slice(app.indexOf("function applyLanguage"),
+      app.indexOf("langBtns.forEach((btn) => {\n    btn.addEventListener"));
+    assert.ok(!body.includes("docshield-settings"), "language switch rewrites settings");
+    assert.ok(!body.includes("invalidateResult"), "language switch discards result");
+    assert.ok(body.includes('document.documentElement.dir'),
+      "dir switches with language");
+  });
+
+  await check("i18n: inline pre-paint script matches its CSP hash and rule", () => {
+    const crypto = require("node:crypto");
+    const html = read("index.html");
+    const inline = html.match(/<script>([\s\S]*?)<\/script>/);
+    assert.ok(inline, "inline pre-paint script present");
+    const hash = crypto.createHash("sha256").update(inline[1], "utf8").digest("base64");
+    assert.ok(html.includes("'sha256-" + hash + "'"),
+      "CSP hash does not match inline script (update the meta tag)");
+    assert.ok(inline[1].includes('"docshield-language"'),
+      "pre-paint script reads the same storage key as app.js");
+    assert.ok(inline[1].includes("navigator.language"),
+      "pre-paint script detects browser language");
+  });
+
+  await check("i18n: RTL styling hooks and cache bump for the bilingual build", () => {
+    const css = read("styles.css");
+    assert.ok(css.includes('html[lang="fa"]'), "Persian font stack scoped to fa");
+    assert.ok(/Tahoma/.test(css), "Persian-capable system font present");
+    assert.ok(/#stage\{[^}]*direction:ltr/.test(css),
+      "canvas coordinate space pinned LTR so RTL cannot mirror redaction");
+    const version = read("sw.js").match(/docshield-v(\d+)/);
+    assert.ok(version && Number(version[1]) >= 3,
+      "service worker cache bumped past v2 so users get the bilingual build");
+    assert.ok(read("README.md").includes("README.fa.md"),
+      "English README links the Persian README");
+    assert.ok(fs.existsSync(path.join(root, "README.fa.md")),
+      "Persian README exists");
   });
 
   console.log("\n" + passed + " tests passed");

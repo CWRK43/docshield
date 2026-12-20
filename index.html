@@ -6,7 +6,12 @@
   <meta name="description" content="DocShield redacts sensitive areas of a document photo, strips metadata, and compresses it under a size cap — 100% on your device.">
   <meta name="theme-color" content="#0f172a">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jYwiKxdN/FHSHsGhLzsEZfOSSY6xNb9QG7mxasp5YSc='; style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <!-- Pre-paint language: set lang/dir before first paint so Persian users
+       never see an LTR flash. Same rule as resolveLanguage() in app.js:
+       stored choice wins, else fa browser language -> Persian. The CSP
+       hash above pins this exact script; tests verify they stay in sync. -->
+  <script>(function(){try{var l=localStorage.getItem("docshield-language");if(l!=="fa"&&l!=="en"){var n=(navigator.language||"").toLowerCase();l=(n==="fa"||n.indexOf("fa-")===0||n.indexOf("fa_")===0)?"fa":"en";}document.documentElement.lang=l;document.documentElement.dir=l==="fa"?"rtl":"ltr";}catch(e){}})();</script>
   <title>DocShield — Redact, strip metadata, fit under a size cap</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -14,124 +19,124 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to tool</a>
+  <a class="skip-link" href="#main" data-i18n="skipToTool">Skip to tool</a>
   <header class="topbar">
     <div class="brand">
       <img src="icon.svg" alt="" width="40" height="40">
       <div>
         <h1>DocShield</h1>
-        <p>Redact. Strip metadata. Fit under a size cap.</p>
+        <p data-i18n="tagline">Redact. Strip metadata. Fit under a size cap.</p>
       </div>
     </div>
-    <button id="installBtn" type="button" class="btn btn-ghost" hidden>Install app</button>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="languageLabel">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="fa" lang="fa" aria-pressed="false">فارسی</button>
+      </div>
+      <button id="installBtn" type="button" class="btn btn-ghost" hidden data-i18n="installApp">Install app</button>
+    </div>
   </header>
 
   <main id="main" class="layout">
     <section class="panel" aria-labelledby="step1">
-      <h2 id="step1"><span class="step">1</span> Add a document photo</h2>
+      <h2 id="step1"><span class="step" data-step="1">1</span> <span data-i18n="step1Title">Add a document photo</span></h2>
       <div id="dropzone" class="dropzone" tabindex="0" role="button"
-           aria-label="Choose an image, or drop an image here">
-        <p class="drop-title">Drop an image here</p>
-        <p class="muted">or tap to choose from your device. Nothing is uploaded — everything happens on this device.</p>
-        <span class="btn btn-primary" aria-hidden="true">Choose image</span>
+           aria-label="Choose an image, or drop an image here" data-i18n-aria="dropzoneLabel">
+        <p class="drop-title" data-i18n="dropTitle">Drop an image here</p>
+        <p class="muted" data-i18n="dropHint">or tap to choose from your device. Nothing is uploaded — everything happens on this device.</p>
+        <span class="btn btn-primary" aria-hidden="true" data-i18n="chooseImage">Choose image</span>
       </div>
-      <input id="fileInput" type="file" accept="image/*" class="visually-hidden" aria-label="Choose an image file">
+      <input id="fileInput" type="file" accept="image/*" class="visually-hidden" aria-label="Choose an image file" data-i18n-aria="fileInputLabel">
       <dl id="originalInfo" class="facts" hidden>
-        <div><dt>File</dt><dd id="origName">—</dd></div>
-        <div><dt>Original size</dt><dd id="origSize">—</dd></div>
-        <div><dt>Dimensions</dt><dd id="origDims">—</dd></div>
+        <div><dt data-i18n="factFile">File</dt><dd id="origName">—</dd></div>
+        <div><dt data-i18n="factOriginalSize">Original size</dt><dd id="origSize">—</dd></div>
+        <div><dt data-i18n="factDimensions">Dimensions</dt><dd id="origDims">—</dd></div>
       </dl>
       <p class="note">
-        <strong>Metadata:</strong> the export is re-encoded from canvas pixels, so EXIF, GPS
-        location, camera model, and timestamps from the original file are not carried over.
+        <strong data-i18n="metadataLabel">Metadata:</strong>
+        <span data-i18n="metadataNote">the export is re-encoded from canvas pixels, so EXIF, GPS location, camera model, and timestamps from the original file are not carried over.</span>
       </p>
     </section>
 
     <section class="panel" aria-labelledby="step2">
-      <h2 id="step2"><span class="step">2</span> Cover what must not be seen</h2>
-      <p class="muted">Drag a rectangle over each sensitive area. Boxes are baked into the exported
-        pixels as solid black — they cannot be peeled off or undone in the downloaded file.
-        Check every corner before you share. Keyboard: focus the document, move with the
-        arrow keys (Shift for bigger steps), press Enter for each corner.</p>
+      <h2 id="step2"><span class="step" data-step="2">2</span> <span data-i18n="step2Title">Cover what must not be seen</span></h2>
+      <p class="muted" data-i18n="coverHint">Drag a rectangle over each sensitive area. Boxes are baked into the exported pixels as solid black — they cannot be peeled off or undone in the downloaded file. Check every corner before you share. Keyboard: focus the document, move with the arrow keys (Shift for bigger steps), press Enter for each corner.</p>
       <div id="stageWrap" class="stage-wrap" hidden>
-        <canvas id="stage" tabindex="0" aria-label="Document preview. Drag to draw a black redaction box, or use arrow keys and Enter to place a box by keyboard."></canvas>
+        <canvas id="stage" tabindex="0" aria-label="Document preview. Drag to draw a black redaction box, or use arrow keys and Enter to place a box by keyboard." data-i18n-aria="stageLabel"></canvas>
       </div>
-      <p id="stageEmpty" class="empty">Your document will appear here.</p>
+      <p id="stageEmpty" class="empty" data-i18n="stageEmpty">Your document will appear here.</p>
       <div class="row wrap">
-        <button id="undoBtn" type="button" class="btn" disabled>Undo last box</button>
-        <button id="clearBtn" type="button" class="btn" disabled>Clear boxes</button>
-        <span id="boxCount" class="pill" aria-label="Number of redaction boxes">0 boxes</span>
+        <button id="undoBtn" type="button" class="btn" disabled data-i18n="undoBox">Undo last box</button>
+        <button id="clearBtn" type="button" class="btn" disabled data-i18n="clearBoxes">Clear boxes</button>
+        <span id="boxCount" class="pill" aria-label="Number of redaction boxes" data-i18n-aria="boxCountLabel">0 boxes</span>
       </div>
     </section>
 
     <section class="panel" aria-labelledby="step3">
-      <h2 id="step3"><span class="step">3</span> Fit under a size cap</h2>
+      <h2 id="step3"><span class="step" data-step="3">3</span> <span data-i18n="step3Title">Fit under a size cap</span></h2>
 
       <fieldset>
-        <legend>Target maximum size</legend>
-        <div class="row wrap" id="presetRow" role="group" aria-label="Size presets">
+        <legend data-i18n="targetSizeLegend">Target maximum size</legend>
+        <div class="row wrap" id="presetRow" role="group" aria-label="Size presets" data-i18n-aria="presetGroupLabel">
           <button type="button" class="btn preset" data-kb="50" aria-pressed="false">50 KB</button>
           <button type="button" class="btn preset" data-kb="100" aria-pressed="false">100 KB</button>
           <button type="button" class="btn preset is-active" data-kb="200" aria-pressed="true">200 KB</button>
           <button type="button" class="btn preset" data-kb="500" aria-pressed="false">500 KB</button>
         </div>
-        <p class="muted small">1 KB = 1,000 bytes here, so the result also fits portals
-          that count 1 KB as 1,024 bytes. The exact byte count is shown with the result.</p>
-        <label class="field" for="customKb">Or set your own cap (KB)
+        <p class="muted small" data-i18n="kbNote">1 KB = 1,000 bytes here, so the result also fits portals that count 1 KB as 1,024 bytes. The exact byte count is shown with the result.</p>
+        <label class="field" for="customKb"><span data-i18n="customKbLabel">Or set your own cap (KB)</span>
           <input id="customKb" type="number" inputmode="numeric" min="5" max="20000" step="1" value="200">
         </label>
       </fieldset>
 
       <div class="grid2">
-        <label class="field" for="formatSelect">Output format
+        <label class="field" for="formatSelect"><span data-i18n="formatLabel">Output format</span>
           <select id="formatSelect">
-            <option value="image/jpeg" selected>JPEG — smallest, best for photos</option>
-            <option value="image/webp">WebP — small, modern browsers</option>
-            <option value="image/png">PNG — lossless, cap may be unreachable</option>
+            <option value="image/jpeg" selected data-i18n="formatJpeg">JPEG — smallest, best for photos</option>
+            <option value="image/webp" data-i18n="formatWebp">WebP — small, modern browsers</option>
+            <option value="image/png" data-i18n="formatPng">PNG — lossless, cap may be unreachable</option>
           </select>
         </label>
-        <label class="field" for="maxDimSelect">Resize: longest side at most
+        <label class="field" for="maxDimSelect"><span data-i18n="maxDimLabel">Resize: longest side at most</span>
           <select id="maxDimSelect">
-            <option value="0" selected>No limit</option>
-            <option value="800">800 px</option>
-            <option value="1200">1200 px</option>
-            <option value="1600">1600 px</option>
-            <option value="2048">2048 px</option>
+            <option value="0" selected data-i18n="maxDimNoLimit">No limit</option>
+            <option value="800" data-dim="800">800 px</option>
+            <option value="1200" data-dim="1200">1200 px</option>
+            <option value="1600" data-dim="1600">1600 px</option>
+            <option value="2048" data-dim="2048">2048 px</option>
           </select>
         </label>
       </div>
-      <p id="pngNote" class="note warn" hidden>PNG is lossless, so quality cannot be lowered.
-        DocShield can only shrink the dimensions, and the cap may still be unreachable.</p>
+      <p id="pngNote" class="note warn" hidden data-i18n="pngNote">PNG is lossless, so quality cannot be lowered. DocShield can only shrink the dimensions, and the cap may still be unreachable.</p>
 
       <div class="row wrap">
-        <button id="processBtn" type="button" class="btn btn-primary" disabled>Redact &amp; compress</button>
-        <a id="downloadBtn" class="btn btn-success" href="#" download="docshield-redacted.jpg" hidden>Download result</a>
+        <button id="processBtn" type="button" class="btn btn-primary" disabled data-i18n="processBtn">Redact &amp; compress</button>
+        <a id="downloadBtn" class="btn btn-success" href="#" download="docshield-redacted.jpg" hidden data-i18n="downloadBtn">Download result</a>
       </div>
 
       <dl id="resultInfo" class="facts" hidden>
-        <div><dt>Before</dt><dd id="resBefore">—</dd></div>
-        <div><dt>After</dt><dd id="resAfter">—</dd></div>
-        <div><dt>Final dimensions</dt><dd id="resDims">—</dd></div>
-        <div><dt>Quality used</dt><dd id="resQuality">—</dd></div>
-        <div><dt>Size cap</dt><dd id="resCap">—</dd></div>
+        <div><dt data-i18n="factBefore">Before</dt><dd id="resBefore">—</dd></div>
+        <div><dt data-i18n="factAfter">After</dt><dd id="resAfter">—</dd></div>
+        <div><dt data-i18n="factFinalDims">Final dimensions</dt><dd id="resDims">—</dd></div>
+        <div><dt data-i18n="factQuality">Quality used</dt><dd id="resQuality">—</dd></div>
+        <div><dt data-i18n="factCap">Size cap</dt><dd id="resCap">—</dd></div>
       </dl>
     </section>
 
     <section class="panel" aria-labelledby="privacyH">
-      <h2 id="privacyH">Private by design</h2>
+      <h2 id="privacyH" data-i18n="privacyTitle">Private by design</h2>
       <ul class="ticks">
-        <li>100% on-device: no uploads, no accounts, no tracking, no external requests.</li>
-        <li>Your image is never stored. Only your size/format settings may be remembered locally.</li>
-        <li>Works offline after the first load. Install it for one-tap access.</li>
+        <li data-i18n="privacy1">100% on-device: no uploads, no accounts, no tracking, no external requests.</li>
+        <li data-i18n="privacy2">Your image is never stored. Only your language and size/format settings may be remembered locally.</li>
+        <li data-i18n="privacy3">Works offline after the first load. Install it for one-tap access.</li>
       </ul>
-      <p class="muted" id="installHint">To install: open your browser menu and choose
-        “Install app” / “Add to Home screen”.</p>
+      <p class="muted" id="installHint" data-i18n="installHint">To install: open your browser menu and choose “Install app” / “Add to Home screen”.</p>
     </section>
   </main>
 
   <p id="status" class="status" role="status" aria-live="polite"></p>
-  <footer class="footer">DocShield — check your redactions carefully before sharing. Visual redaction only hides what you cover.</footer>
-  <noscript><p class="status">DocShield needs JavaScript — all processing happens locally in your browser, and nothing is uploaded.</p></noscript>
+  <footer class="footer" data-i18n="footerText">DocShield — check your redactions carefully before sharing. Visual redaction only hides what you cover.</footer>
+  <noscript><p class="status">DocShield needs JavaScript — all processing happens locally in your browser, and nothing is uploaded.<br><span lang="fa" dir="rtl">DocShield به جاوااسکریپت نیاز دارد — همهٔ پردازش‌ها به‌صورت محلی در مرورگر شما انجام می‌شود و هیچ چیزی بارگذاری نمی‌شود.</span></p></noscript>
   <script src="app.js" defer></script>
 </body>
 </html>

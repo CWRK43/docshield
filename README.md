@@ -1,5 +1,7 @@
 # DocShield
 
+**English** | [فارسی](README.fa.md)
+
 **Redact sensitive areas of a document photo, strip its metadata, and compress it precisely under a size cap — 100% on your device.**
 
 ![DocShield preview: a phone showing a document with black redaction boxes and a 200 KB size cap](preview.svg)
@@ -9,6 +11,10 @@ quietly carries EXIF data — GPS location, camera model, timestamps — that yo
 to share. DocShield fixes all three problems in one pass, entirely in your browser:
 cover what must not be seen, re-encode to strip metadata, and land at or under an exact
 size cap like 200 KB.
+
+The UI is **bilingual English/Persian (فارسی)**: switch with the EN / فارسی buttons at
+the top. Your choice is remembered on the device; on first visit a Persian browser
+language gets the Persian, right-to-left UI with Persian numerals, anything else English.
 
 ## Features
 
@@ -29,8 +35,12 @@ size cap like 200 KB.
   for portals with pixel limits.
 - **Before/after summary** — the original file's name, size, and dimensions, plus the
   result's size, dimensions, quality, and cap verdict.
+- **Bilingual, true RTL** — full English/Persian UI with real right-to-left layout and
+  Persian numerals in Persian mode; switching language never touches your image, boxes,
+  or result.
 - **Private by design** — no uploads, no accounts, no tracking, zero external requests.
-  Your image is never stored; only your size/format settings may be remembered locally.
+  Your image is never stored; only your language and size/format settings may be
+  remembered locally.
 - **Installable & offline** — a PWA that works fully offline after the first load.
 - **Accessible, mobile-first UI** — labelled controls, visible focus, live status
   updates, and keyboard placement of redaction boxes (arrow keys + Enter).
@@ -68,7 +78,8 @@ python3 -m http.server 8000
 
 A local server (rather than `file://`) is needed for the service worker and install prompt.
 
-Run the logic tests (size-cap search, formatting, geometry) with Node:
+Run the logic tests (size-cap search, formatting, geometry, and English/Persian
+translation coverage) with Node:
 
 ```bash
 node tests/logic.test.js
@@ -91,6 +102,9 @@ node tests/logic.test.js
 - **Very large photos** (over ~16 megapixels, e.g. 48 MP phone shots) are processed
   from a working copy capped to what mobile browsers can reliably allocate as a
   canvas; the app tells you when this happens. Redaction coverage is unaffected.
+- **Digits inside the number input** are rendered by the browser itself and may not be
+  Persian in every browser; all other displayed numbers (sizes, dimensions, box counts)
+  are Persian in Persian mode.
 
 ## Roadmap
 
