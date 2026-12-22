@@ -4,7 +4,7 @@
    build (a cache-first shell would pin them to the first version forever),
    and after the first load the cached shell keeps the tool fully offline.
    All paths are relative, so this works under a GitHub Pages subpath. */
-const CACHE_VERSION = "docshield-v3"; // v3: bilingual English/Persian UI
+const CACHE_VERSION = "docshield-v4"; // v4: only evict own caches, never siblings'
 const APP_SHELL = [
   ".",
   "index.html",
@@ -29,7 +29,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith("docshield-") && key !== CACHE_VERSION).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
