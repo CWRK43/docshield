@@ -1,5 +1,8 @@
 # DocShield
 
+
+🌐 **Live:** https://cwrk43.github.io/docshield/ · **All tools & guides:** https://cwrk43.github.io/
+
 **English** | [فارسی](README.fa.md)
 
 **Redact sensitive areas of a document photo, strip its metadata, and compress it precisely under a size cap — 100% on your device.**
