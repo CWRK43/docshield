@@ -4,7 +4,7 @@
    build (a cache-first shell would pin them to the first version forever),
    and after the first load the cached shell keeps the tool fully offline.
    All paths are relative, so this works under a GitHub Pages subpath. */
-const CACHE_VERSION = "docshield-v4"; // v4: only evict own caches, never siblings'
+const CACHE_VERSION = "docshield-v5"; // v5: Midnight Atelier shell; only evict own caches, never siblings'
 const APP_SHELL = [
   ".",
   "index.html",

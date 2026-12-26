@@ -1,13 +1,19 @@
+<div align="center">
+
+<img src="preview.svg" alt="DocShield preview: a document with black redaction boxes and a 200 KB size cap" width="760">
+
 # DocShield
-
-
-🌐 **Live:** https://cwrk43.github.io/docshield/ · **All tools & guides:** https://cwrk43.github.io/
-
-**English** | [فارسی](README.fa.md)
 
 **Redact sensitive areas of a document photo, strip its metadata, and compress it precisely under a size cap — 100% on your device.**
 
-![DocShield preview: a phone showing a document with black redaction boxes and a 200 KB size cap](preview.svg)
+![PWA](https://img.shields.io/badge/PWA-installable-0b1020?style=flat-square)
+![Offline](https://img.shields.io/badge/offline-after_first_load-067647?style=flat-square)
+![EN / فارسی](https://img.shields.io/badge/EN_%2F_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-bilingual-b45309?style=flat-square)
+![MIT](https://img.shields.io/badge/license-MIT-475467?style=flat-square)
+
+[Live app](https://cwrk43.github.io/docshield/) · [All tools & guides](https://cwrk43.github.io/) · [فارسی](README.fa.md)
+
+</div>
 
 Upload portals love rejecting your ID scan: too big, wrong format. And the photo itself
 quietly carries EXIF data — GPS location, camera model, timestamps — that you never meant

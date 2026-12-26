@@ -1,13 +1,19 @@
+<div align="center">
+
+<img src="preview.svg" alt="پیش‌نمایش DocShield: سندی با کادرهای سیاه پوشاندن و سقف حجم ۲۰۰ KB" width="760">
+
 # DocShield
-
-
-🌐 **نسخهٔ زنده:** https://cwrk43.github.io/docshield/ · **همهٔ ابزارها و آموزش‌ها:** https://cwrk43.github.io/
-
-**[English](README.md)** | **فارسی**
 
 **بخش‌های حساس عکس سند را بپوشانید، فراداده‌اش را حذف کنید و آن را دقیقاً زیر سقف حجم فشرده کنید — ۱۰۰٪ روی دستگاه شما.**
 
-![پیش‌نمایش DocShield: گوشی‌ای که سندی با کادرهای سیاه پوشاندن و سقف حجم ۲۰۰ KB را نشان می‌دهد](preview.svg)
+![PWA](https://img.shields.io/badge/PWA-installable-0b1020?style=flat-square)
+![Offline](https://img.shields.io/badge/offline-after_first_load-067647?style=flat-square)
+![EN / فارسی](https://img.shields.io/badge/EN_%2F_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-bilingual-b45309?style=flat-square)
+![MIT](https://img.shields.io/badge/license-MIT-475467?style=flat-square)
+
+[نسخهٔ زنده](https://cwrk43.github.io/docshield/) · [همهٔ ابزارها و آموزش‌ها](https://cwrk43.github.io/) · [English](README.md)
+
+</div>
 
 درگاه‌های بارگذاری عاشق رد کردن اسکن مدرک شما هستند: حجم زیاد، قالب نامناسب. و خود عکس هم بی‌سروصدا اطلاعات پنهانی را حمل می‌کند — مکان جغرافیایی، مدل دوربین، زمان ثبت — که هرگز قصد اشتراکشان را نداشتید. DocShield هر سه مشکل را در یک گذر، کاملاً داخل مرورگر شما حل می‌کند: آنچه نباید دیده شود را بپوشانید، با بازسازی خروجی فراداده را حذف کنید و به سقف حجمی دقیق مثل ۲۰۰ KB یا کمتر برسید.
 
